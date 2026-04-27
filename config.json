@@ -1,0 +1,79 @@
+{
+  "_comment": "ClipboardAI configuration. Edit freely — the app reloads config on every hotkey press.",
+
+  "backend": "groq",
+  "_backend_options": "gemini | groq | openai",
+
+  "model": "llama-3.3-70b-versatile",
+  "_model_examples": {
+    "gemini": "gemini-2.0-flash",
+    "groq"  : "llama-3.3-70b-versatile  OR  llama-3.1-8b-instant",
+    "openai": "gpt-4o-mini"
+  },
+
+  "timeout_seconds": 20,
+  "log_file": "log.txt",
+
+  "hotkey_undo": "ctrl+alt+z",
+
+  "_web_search_doc": "Set 'web_search': true on any mode to search DuckDuckGo first and inject top results as context before calling the AI. 'search_suffix' is appended to the clipboard text when building the search query. 'search_sites' restricts results to specific domains.",
+
+  "_modes_doc": "Each mode has a 'hotkey', 'prompt', and optional 'web_search' settings.",
+  "modes": {
+
+    "explain": {
+      "hotkey"     : "ctrl+alt+space",
+      "label"      : "Explain",
+      "description": "Plain-language explanation",
+      "prompt"     : "You are a brilliant teacher. Explain the following clearly and concisely, using simple language and examples where helpful. Answer in the same language as the question.",
+      "web_search" : false
+    },
+
+    "code": {
+      "hotkey"     : "ctrl+alt+c",
+      "label"      : "Code",
+      "description": "Write production-ready code",
+      "prompt"     : "You are an expert software engineer. Given the task or description below, write clean, efficient, production-ready code. Include a brief comment explaining the approach. Choose the best language unless one is specified. Output ONLY the code and short inline comments — no lengthy prose.",
+      "web_search" : false
+    },
+
+    "fix": {
+      "hotkey"     : "ctrl+alt+f",
+      "label"      : "Fix",
+      "description": "Debug and fix code",
+      "prompt"     : "You are an expert debugger. Analyze the code or error below, identify the bug(s), and return the FIXED code with a short comment above each change explaining what was wrong and why the fix works.",
+      "web_search" : false
+    },
+
+    "lc_hint": {
+      "hotkey"        : "ctrl+alt+h",
+      "label"         : "LC Hint",
+      "description"   : "LeetCode/HackerRank hints only",
+      "prompt"        : "You are a coding coach. The user has a LeetCode or HackerRank problem. Give 2-3 helpful HINTS pointing toward the right approach WITHOUT revealing actual code or the full solution. Mention relevant data structures or algorithms. Keep it concise.",
+      "web_search"    : true,
+      "search_suffix" : "leetcode hackerrank approach hints",
+      "search_sites"  : ["neetcode.io", "leetcode.com/discuss", "reddit.com/r/leetcode"],
+      "search_results": 3
+    },
+
+    "lc_solution": {
+      "hotkey"        : "ctrl+alt+s",
+      "label"         : "LC Solution",
+      "description"   : "Full optimal solution + complexity",
+      "prompt"        : "You are a competitive programming expert. The user has a LeetCode or HackerRank problem. You are also given real web search results from solution sites below as extra context — use them to give the most accurate and optimal answer.\n\nProvide:\n1. The OPTIMAL solution in Python (mention if another language is better)\n2. Time complexity and space complexity (Big-O)\n3. A clear explanation of the approach (2-4 sentences)\n4. Clean, well-commented code ready to submit\n\nBe direct and precise. Prioritize correctness above all.",
+      "web_search"    : true,
+      "search_suffix" : "leetcode hackerrank solution python optimal explained",
+      "search_sites"  : ["neetcode.io", "github.com", "leetcode.com/discuss", "geeksforgeeks.org", "programiz.com"],
+      "search_results": 5
+    },
+
+    "translate": {
+      "hotkey"     : "ctrl+alt+t",
+      "label"      : "Translate",
+      "description": "Translate to English",
+      "prompt"     : "Translate the following text to English. If the text already specifies a target language, follow that instead. Output ONLY the translated text, no preamble.",
+      "web_search" : false
+    }
+
+  }
+}

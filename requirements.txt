@@ -1,0 +1,24 @@
+# ClipboardAI — Python dependencies
+# Install with:  pip install -r requirements.txt
+
+# ── Clipboard ──────────────────────────────────────────────────────────────────
+pyperclip>=1.8.2           # cross-platform clipboard read/write
+
+# ── Global hotkeys ────────────────────────────────────────────────────────────
+pynput>=1.7.6              # global keyboard listener (Windows / macOS / Linux)
+
+# ── HTTP (fallback / OpenAI-compatible endpoint) ──────────────────────────────
+requests>=2.31.0
+
+# ── Environment variables ─────────────────────────────────────────────────────
+python-dotenv>=1.0.0
+
+# ── Desktop notifications ─────────────────────────────────────────────────────
+plyer>=2.1.0               # cross-platform notifications (primary)
+# win10toast>=0.9           # Windows-only alternative (uncomment if plyer fails)
+ddgs>=9.0.0                # DuckDuckGo web search for RAG (no API key needed)
+
+# ── AI Backends (install the ones you need) ───────────────────────────────────
+google-genai>=0.5.0        # Gemini  — RECOMMENDED (free tier, no billing)
+groq>=0.9.0                # Groq    — free tier, very fast
+# openai>=1.30.0            # OpenAI  — uncomment if using OpenAI backend
